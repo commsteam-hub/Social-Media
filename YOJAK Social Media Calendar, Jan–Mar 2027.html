@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOJAK Social Media Calendar, Jan–Mar 2027</title>
+<meta name="claude:search" content="A month-by-month calendar for January to March 2027 showing which YOJAK project is featured each day, the Sunday campaign chapters, and national, state and international days. Click a day for details; filter by project. Also called a content calendar or social media planner.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--mute:#6b7280;--line:#dfe3ec;--navy:#1f3864;--hero:#c0262d;--herobg:#fde8e8;--sunbg:#f1f4fb;--pill-l:#e9ebf0;--pill-lt:#555;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#181e2a;--text:#e8ebf2;--mute:#9aa3b5;--line:#2b3446;--navy:#9db8ee;--hero:#ff8a8f;--herobg:#3a1f24;--sunbg:#1c2433;--pill-l:#2a3142;--pill-lt:#b5bccb;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#181e2a;--text:#e8ebf2;--mute:#9aa3b5;--line:#2b3446;--navy:#9db8ee;--hero:#ff8a8f;--herobg:#3a1f24;--sunbg:#1c2433;--pill-l:#2a3142;--pill-lt:#b5bccb;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:0 0 2px;font-size:22px;color:var(--navy)}
+.sub{color:var(--mute);margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{--h:200;display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:hsl(var(--h) 70% 90%);color:hsl(var(--h) 60% 22%);border:1px solid transparent;cursor:pointer;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 70% 86%)}}
+:root[data-theme="dark"] .chip{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 70% 86%)}
+.chip.on{border-color:var(--text)}
+.bar label{color:var(--mute);margin-left:6px;cursor:pointer}
+#detail{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;min-height:64px}
+#detail b{color:var(--navy)}
+h2{font-size:17px;margin:18px 0 6px;color:var(--navy)}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:700px;border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--card)}
+.dow{padding:4px 6px;font-size:11px;font-weight:700;color:var(--mute);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.day{min-height:96px;padding:4px 5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.day.blank{cursor:default;background:var(--bg)}
+.day.sun{background:var(--sunbg)}
+.day.hero{box-shadow:inset 0 0 0 2px var(--hero);background:var(--herobg)}
+.day:focus-visible{outline:2px solid var(--navy)}
+.day.dim{opacity:.28}
+.n{font-size:12px;font-weight:700;color:var(--mute)}
+.pill{font-size:10.5px;line-height:1.25;padding:1px 5px;border-radius:4px;background:var(--pill-l);color:var(--pill-lt)}
+.pill.H{background:var(--hero);color:#fff;font-weight:700}
+.pill.C{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+.leg{display:flex;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>YOJAK social media calendar</h1>
+<p class="sub">January to March 2027 · LinkedIn, Instagram, Facebook · click a day for details, click a project to highlight it.</p>
+<div class="bar" id="bar"></div>
+<div id="detail">Click any day to see what goes out.</div>
+<div id="cal"></div>
+<div class="leg"><span><span class="pill H">Hero</span> anchor day, all platforms</span><span><span class="pill C">Core</span> one strong post</span><span><span class="pill">Light</span> greeting or optional</span><span>Shaded column: Sunday campaign “Seekh Ka Safar”. Mon–Sat: one project per day, rotating through all 10.</span></div>
+</main>
+<script>
+var P=[["STEM"],["GSP"],["CLC"],["UDAAN"],["GSH"],["TLP"],["TECHsakhi"],["Bridgeshala"],["Vidyadhanam","Vidyadhanam / Support Class"],["Ashramshala"]];
+var HUE=[205,335,150,28,285,255,172,48,8,100];
+var OC="1|1|New Year / Global Family Day|C|LIF;1|3|Savitribai Phule Jayanti|H|LIF;1|4|World Braille Day|L|IF;1|9|Pravasi Bharatiya Divas|L|LF;1|10|World Hindi Day|L|IF;1|12|National Youth Day|H|LIF;1|12|Rajmata Jijau Jayanti|L|IF;1|14|Makar Sankranti / Uttarayan|C|IF;1|16|National Startup Day|L|LI;1|23|Parakram Diwas|L|IF;1|24|National Girl Child Day|H|LIF;1|24|International Day of Education|H|LIF;1|25|National Voters’ Day|L|IF;1|26|Republic Day|C|LIF;1|30|Martyrs’ Day|L|IF;1|31|World Leprosy Day|L|IF;2|1|Union Budget (expected)|L|L;2|2|World Wetlands Day|L|IF;2|4|World Cancer Day|L|IF;2|9|Safer Internet Day|C|LIF;2|10|World Pulses Day|L|F;2|11|Women and Girls in Science Day|H|LIF;2|13|National Women’s Day|C|LIF;2|14|Valentine’s Day|L|I;2|19|Shivaji Maharaj Jayanti|C|IF;2|20|World Day of Social Justice|C|LF;2|21|Intl Mother Language Day|C|IF;2|27|World NGO Day|H|LIF;2|27|Marathi Bhasha Gaurav Din|C|IF;2|28|National Science Day|H|LIF;3|1|Zero Discrimination Day|L|IF;3|3|World Wildlife Day|L|IF;3|6|Maha Shivratri|C|IF;3|8|International Women’s Day|H|LIF;3|10|Savitribai Phule Smriti Din|C|IF;3|10|Eid-ul-Fitr (moon-dependent)|L|IF;3|14|Intl Day of Mathematics / Pi Day|C|LIF;3|16|World Social Work Day|C|LF;3|20|Intl Day of Happiness / Sparrow Day|L|IF;3|21|Intl Day of Forests|C|LIF;3|22|World Water Day|C|LIF;3|22|Holi|C|IF;3|23|Shaheed Diwas|L|IF;3|24|World TB Day|L|IF;3|27|Earth Hour / World Theatre Day|L|I;3|31|End of financial year|C|LIF";
+var CH="1|3|Where the journey begins|GSP;1|10|The first lesson|CLC;1|17|The people who show up|Ashramshala;1|24|She is the future|GSH;1|31|A little help goes a long way|Vidyadhanam;2|7|Curious minds|TLP;2|14|Learning with love|UDAAN;2|21|In my own language|All projects;2|28|Science for everyone|STEM;3|7|Skills that stay|TECHsakhi;3|14|Numbers that count|Bridgeshala;3|21|Growing together|All projects;3|28|The journey continues|All projects";
+var PL={L:"LinkedIn",I:"Instagram",F:"Facebook"},TL={H:"Hero",C:"Core",L:"Light"};
+var MN=["January","February","March"],DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],DF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var occ={},chap={},proj={},sel=-1,showLight=true,n=0,i,j,k;
+OC.split(";").forEach(function(s){var a=s.split("|");k=a[0]*100+ +a[1];(occ[k]=occ[k]||[]).push({n:a[2],p:a[3],pl:a[4]})});
+CH.split(";").forEach(function(s,x){var a=s.split("|");chap[a[0]*100+ +a[1]]={no:x+1,t:a[2],p:a[3]}});
+for(i=0;i<90;i++){var d=new Date(2027,0,1+i);if(d.getDay()===0)continue;proj[(d.getMonth()+1)*100+d.getDate()]=n%10;n++}
+var bar=document.getElementById("bar");
+P.forEach(function(p,x){var c=document.createElement("span");c.className="chip";c.style.setProperty("--h",HUE[x]);c.textContent=p[0];c.onclick=function(){sel=sel===x?-1:x;render()};bar.appendChild(c)});
+var lb=document.createElement("label");lb.innerHTML='<input type="checkbox" checked> Show Light days';lb.firstChild.onchange=function(){showLight=this.checked;render()};bar.appendChild(lb);
+function chipHtml(x,txt){return '<span class="chip" style="--h:'+HUE[x]+'">'+txt+'</span>'}
+function pidx(name){for(var x=0;x<P.length;x++)if(P[x][0]===name)return x;return -1}
+function render(){
+ var out="";
+ [].forEach.call(bar.querySelectorAll(".chip"),function(c,x){c.classList.toggle("on",x===sel)});
+ for(var m=0;m<3;m++){
+  var off=(new Date(2027,m,1).getDay()+6)%7,days=new Date(2027,m+1,0).getDate();
+  out+='<h2>'+MN[m]+' 2027</h2><div class="scroll"><div class="grid">';
+  DN.forEach(function(x){out+='<div class="dow">'+x+'</div>'});
+  for(i=0;i<off;i++)out+='<div class="day blank"></div>';
+  for(var dd=1;dd<=days;dd++){
+   k=(m+1)*100+dd;var wd=new Date(2027,m,dd).getDay(),cls="day",h="",c=chap[k],pi=proj[k],os=occ[k]||[];
+   if(wd===0)cls+=" sun";
+   if(os.some(function(o){return o.p==="H"}))cls+=" hero";
+   if(sel>-1){var match=c?(pidx(c.p)===sel||c.p==="All projects"):pi===sel;if(!match)cls+=" dim"}
+   h+='<span class="n">'+dd+'</span>';
+   if(c){var ci=pidx(c.p);h+=(ci>-1?chipHtml(ci,"Ch."+c.no+" "+c.p):'<span class="chip" style="--h:220">Ch.'+c.no+' All</span>')}
+   else if(pi!==undefined)h+=chipHtml(pi,P[pi][0]);
+   os.forEach(function(o){if(o.p==="L"&&!showLight)return;h+='<span class="pill '+o.p+'">'+o.n+'</span>'});
+   out+='<div class="'+cls+'" tabindex="0" data-k="'+k+'" data-m="'+m+'" data-d="'+dd+'">'+h+'</div>'}
+  out+='</div></div>'}
+ document.getElementById("cal").innerHTML=out;
+ [].forEach.call(document.querySelectorAll(".day[data-k]"),function(el){el.onclick=function(){show(el)};el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(el)}}})}
+function show(el){
+ var k=+el.dataset.k,m=+el.dataset.m,dd=+el.dataset.d,wd=new Date(2027,m,dd).getDay(),h='<b>'+DF[wd]+' '+dd+' '+MN[m]+' 2027</b><br>';
+ if(chap[k]){var c=chap[k];h+='Sunday campaign: <b>Chapter '+c.no+', '+c.t+'</b> ('+(P[pidx(c.p)]?P[pidx(c.p)][P[pidx(c.p)].length-1]:c.p)+'). Posts on LinkedIn, Instagram, Facebook.<br>'}
+ else if(proj[k]!==undefined){var p=P[proj[k]];h+='Project in focus: <b>'+p[p.length-1]+'</b> (LinkedIn, Instagram, Facebook)<br>'}
+ (occ[k]||[]).forEach(function(o){h+='<span class="pill '+o.p+'">'+TL[o.p]+'</span> '+o.n+' · '+o.pl.split("").map(function(x){return PL[x]}).join(", ")+'<br>'});
+ document.getElementById("detail").innerHTML=h}
+render();
+</script>
+</body>
+</html>
